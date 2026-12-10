@@ -95,7 +95,8 @@ fn a_malformed_checksum_file_is_rejected() {
     let f = Fixture::new();
     f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     f.fetcher.texts.lock().unwrap().insert(
-        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.sha256".into(),
+        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.sha256"
+            .into(),
         "<html>not a checksum</html>".into(),
     );
     let (code, io) = f.yes("install ifhf");
@@ -921,7 +922,8 @@ fn a_signature_for_something_else_is_refused_and_leaves_no_file() {
     f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     // A genuine signature, but for another tag: the "older release replayed" attack.
     f.fetcher.texts.lock().unwrap().insert(
-        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.minisig".into(),
+        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.minisig"
+            .into(),
         "sig:ifhf-x86_64-linux v0.0.9".into(),
     );
     let (code, io) = f.yes("install ifhf");
