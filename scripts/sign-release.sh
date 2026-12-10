@@ -13,7 +13,7 @@ if [ $# -ne 2 ]; then
   exit 2
 fi
 tool=$1 tag=$2
-repo="Disc0wd/$tool"
+repo="olliehaze/$tool"
 key=${IFH_KEY:-$HOME/.minisign/ifh.key}
 here=$(cd "$(dirname "$0")/.." && pwd)
 # The public key ifhx trusts, so a signature made with the wrong key is caught before uploading.
@@ -29,7 +29,7 @@ draft=$(gh release view "$tag" -R "$repo" --json isDraft --jq .isDraft)
 # From ifhx 0.2.0 on every tool must be signed, so do not publish an ifhx that would refuse the others.
 if [ "$tool" = ifhx ] && [ "$draft" = true ]; then
   for other in ifhf ifhai; do
-    assets=$(gh release view -R "Disc0wd/$other" --json assets --jq '.assets[].name')
+    assets=$(gh release view -R "olliehaze/$other" --json assets --jq '.assets[].name')
     grep -q '\.minisig$' <<<"$assets" ||
       { echo "sign $other first (its latest release has no signature): $0 $other <tag>" >&2; exit 1; }
   done

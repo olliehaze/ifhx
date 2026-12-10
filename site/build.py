@@ -8,7 +8,7 @@ import html, os, tomllib
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 site = os.path.join(root, "site")
-repo = "https://github.com/Disc0wd/ifhx"
+repo = "https://github.com/olliehaze/ifhx"
 
 reg = tomllib.load(open(os.path.join(root, "registry.toml"), "rb"))["tools"]
 order = ["ifhf", "ifhai", "ifhx"]
@@ -22,7 +22,7 @@ for n in names:
     me = " (this program)" if n == "ifhx" else ""
     rows.append(
         f"""      <li class="tool"><span class="n">{html.escape(n)}</span><p>{html.escape(t['description'])}{me}</p><span class="cmd">ifhx install {html.escape(n)}</span>
-        <span class="links"><a href="https://disc0wd.github.io/{html.escape(n)}/">Page</a><a href="https://github.com/{html.escape(r)}">Source</a><a href="https://github.com/{html.escape(r)}/releases/latest">Latest release</a></span></li>"""
+        <span class="links"><a href="https://olliehaze.github.io/{html.escape(n)}/">Page</a><a href="https://github.com/{html.escape(r)}">Source</a><a href="https://github.com/{html.escape(r)}/releases/latest">Latest release</a></span></li>"""
     )
 
 def colour(line: str) -> str:

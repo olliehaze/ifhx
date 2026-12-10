@@ -219,7 +219,7 @@ fn added_programs_cannot_take_an_ifhx_name_or_replace_a_file() {
     assert!(io.err.contains("name of an IFHX tool"), "{}", io.err);
     assert!(installed_files(&f).is_empty());
 
-    let (_, io) = f.yes("add Disc0wd/ifhf");
+    let (_, io) = f.yes("add olliehaze/ifhf");
     assert!(io.err.contains("ifhx install ifhf"), "{}", io.err);
 
     publish(&f, REPO, "v1.0.0", ASSET, &elf("1"), true);

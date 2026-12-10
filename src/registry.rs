@@ -8,7 +8,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 pub const BUILTIN: &str = include_str!("../registry.toml");
-pub const DEFAULT_URL: &str = "https://raw.githubusercontent.com/Disc0wd/ifhx/main/registry.toml";
+pub const DEFAULT_URL: &str = "https://raw.githubusercontent.com/olliehaze/ifhx/main/registry.toml";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Tool {
@@ -218,7 +218,7 @@ mod tests {
     fn builtin_registry_is_valid_and_complete() {
         let r = Registry::parse(BUILTIN).unwrap();
         let ifhf = r.get("ifhf").unwrap();
-        assert_eq!(ifhf.repo, "Disc0wd/ifhf");
+        assert_eq!(ifhf.repo, "olliehaze/ifhf");
         assert_eq!(ifhf.bin, "ifhf");
         assert_eq!(ifhf.asset_name("x86_64-linux"), "ifhf-x86_64-linux");
         assert!(r.get("ifhx").is_some());

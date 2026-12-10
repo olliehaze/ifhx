@@ -9,13 +9,13 @@
 #     target/release/<name>.
 
 [tools.ifhf]
-repo = "Disc0wd/ifhf"
+repo = "olliehaze/ifhf"
 description = "A friendly command-line frontend for Flatpak"
 
 [tools.ifhai]
-repo = "Disc0wd/ifhai"
+repo = "olliehaze/ifhai"
 description = "Makes a downloaded AppImage just work"
 
 [tools.ifhx]
-repo = "Disc0wd/ifhx"
+repo = "olliehaze/ifhx"
 description = "Installs and updates the IFHX tool suite"

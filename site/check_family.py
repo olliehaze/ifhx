@@ -41,7 +41,7 @@ for t, p in pages.items():
     flinks = re.findall(r"<a [^>]*>([^<]+)</a>", foot)
     if flinks[:3] != ["Source", "README", "Licence"] or len(flinks) > 5: fail(t, f"footer links are {flinks}")
     if any(n in flinks for n in ("ifhf", "ifhai", "ifhx")): fail(t, "family links belong in the top bar, not the footer")
-    if re.search(r'https?://(?!disc0wd\.github\.io|github\.com/Disc0wd|raw\.githubusercontent\.com/Disc0wd)[^"\' )<]+', re.sub(r"<pre.*?</pre>", "", p, flags=re.S)):
+    if re.search(r'https?://(?!olliehaze\.github\.io|github\.com/olliehaze|raw\.githubusercontent\.com/olliehaze)[^"\' )<]+', re.sub(r"<pre.*?</pre>", "", p, flags=re.S)):
         fail(t, "page references an external host")
     title = re.search(r"<title>(.*?)</title>", p).group(1)
     if not re.match(rf"{t}: I fucking hate .+ \(.+\)$", title): fail(t, f"title pattern: {title!r}")

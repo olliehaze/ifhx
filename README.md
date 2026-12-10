@@ -2,7 +2,7 @@
 
 *I fucking hate x. The install manager for everything you fucking hate.*
 
-Installs and updates the IFHX tool suite ([ifhf](https://github.com/Disc0wd/ifhf) and whatever
+Installs and updates the IFHX tool suite ([ifhf](https://github.com/olliehaze/ifhf) and whatever
 comes next). One command to get a tool, one command to keep everything current, including `ifhx`
 itself. If you allow it, it also installs programs from other GitHub releases
 (`ifhx add owner/name`).
@@ -28,19 +28,19 @@ ifhf  0.1.0     →  0.2.0
 Download the release binary, check it, put it on your `PATH`:
 
 ```bash
-curl -fsSLO https://github.com/Disc0wd/ifhx/releases/latest/download/ifhx-x86_64-linux
-curl -fsSL  https://github.com/Disc0wd/ifhx/releases/latest/download/ifhx-x86_64-linux.sha256 | sha256sum -c -
+curl -fsSLO https://github.com/olliehaze/ifhx/releases/latest/download/ifhx-x86_64-linux
+curl -fsSL  https://github.com/olliehaze/ifhx/releases/latest/download/ifhx-x86_64-linux.sha256 | sha256sum -c -
 install -Dm755 ifhx-x86_64-linux ~/.local/bin/ifhx
 ```
 
 To also check the signature (what `ifhx` itself does for every later update):
 
 ```bash
-curl -fsSLO https://github.com/Disc0wd/ifhx/releases/latest/download/ifhx-x86_64-linux.minisig
+curl -fsSLO https://github.com/olliehaze/ifhx/releases/latest/download/ifhx-x86_64-linux.minisig
 minisign -Vm ifhx-x86_64-linux -P RWQW5yVx+QbbzzAcSLmwTj9u80DbNZpgi2MUKLThbjWAHY31e72Y3vCM
 ```
 
-After that, `ifhx update` keeps it current. Or build from source: `cargo install --git https://github.com/Disc0wd/ifhx`.
+After that, `ifhx update` keeps it current. Or build from source: `cargo install --git https://github.com/olliehaze/ifhx`.
 
 ## Commands
 
@@ -97,7 +97,7 @@ these tools; `remove` still works.
   arrived intact.
 - **What is supported:** one program per repository, shipped for Linux as a plain executable or a
   `.tar.gz`. If several files or executables could be meant, `ifhx` lists them and stops. AppImages
-  belong to [ifhai](https://github.com/Disc0wd/ifhai). Nothing added this way is built from source.
+  belong to [ifhai](https://github.com/olliehaze/ifhai). Nothing added this way is built from source.
 - An added program can never take the name of an IFHX tool, replace a file `ifhx` did not install, or
   use the name of a command that already exists on your `PATH` or in the system directories.
 
@@ -124,7 +124,7 @@ these tools; `remove` still works.
   because the swap is a `rename`.
 - **State.** What is installed is recorded in `~/.local/state/ifhx/installed.toml`. A damaged file
   is reported, never silently reset.
-- **Terminal output** follows [ifhf](https://github.com/Disc0wd/ifhf): colour and symbols on a
+- **Terminal output** follows [ifhf](https://github.com/olliehaze/ifhf): colour and symbols on a
   terminal, plain stable text when piped, `NO_COLOR` respected, ASCII fallback on non-UTF-8 locales.
 
 ## Trust model
@@ -165,7 +165,7 @@ confirm = true            # false: do not ask before installing/updating/removin
 # dir = "/home/you/.local/bin"   # where tools go (absolute path; default ~/.local/bin)
 
 [registry]
-url = "https://raw.githubusercontent.com/Disc0wd/ifhx/main/registry.toml"
+url = "https://raw.githubusercontent.com/olliehaze/ifhx/main/registry.toml"
 max_age_hours = 1
 allow_foreign = false     # true: allow `ifhx add owner/name`
 ```
@@ -193,7 +193,7 @@ on your `PATH`.
 
    ```toml
    [tools.ifhz]
-   repo = "Disc0wd/ifhz"
+   repo = "olliehaze/ifhz"
    description = "What it does"
    ```
 

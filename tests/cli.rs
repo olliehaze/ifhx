@@ -20,7 +20,7 @@ fn strip(s: &str) -> String {
 }
 
 fn ifhf_installed(f: &Fixture, tag: &str, content: &str) {
-    f.release("Disc0wd/ifhf", "ifhf", tag, content);
+    f.release("olliehaze/ifhf", "ifhf", tag, content);
     let (code, io) = f.yes("install ifhf");
     assert_eq!(code, 0, "{}", io.err);
 }
@@ -30,7 +30,7 @@ fn ifhf_installed(f: &Fixture, tag: &str, content: &str) {
 #[test]
 fn installs_a_verified_prebuilt_binary() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "binary-v0.1.0");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "binary-v0.1.0");
     let mut io = TestIo::answering(&["y"]);
     assert_eq!(f.run(&mut io, "install ifhf"), 0, "{}", io.err);
     let dest = f.bin().join("ifhf");
@@ -68,9 +68,9 @@ fn installs_a_verified_prebuilt_binary() {
 #[test]
 fn a_corrupted_download_is_rejected_and_leaves_nothing_behind() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "good");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "good");
     f.fetcher.files.lock().unwrap().insert(
-        "https://github.com/Disc0wd/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux".into(),
+        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux".into(),
         b"tampered".to_vec(),
     );
     let (code, io) = f.yes("install ifhf");
@@ -93,9 +93,9 @@ fn a_corrupted_download_is_rejected_and_leaves_nothing_behind() {
 #[test]
 fn a_malformed_checksum_file_is_rejected() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     f.fetcher.texts.lock().unwrap().insert(
-        "https://github.com/Disc0wd/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.sha256".into(),
+        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.sha256".into(),
         "<html>not a checksum</html>".into(),
     );
     let (code, io) = f.yes("install ifhf");
@@ -111,7 +111,7 @@ fn a_release_without_a_binary_is_never_built_silently() {
         .tags
         .lock()
         .unwrap()
-        .insert("Disc0wd/ifhf".into(), "v0.2.0".into()); // release exists, no assets
+        .insert("olliehaze/ifhf".into(), "v0.2.0".into()); // release exists, no assets
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "install ifhf --yes"), 1, "{}", io.out);
     assert!(
@@ -133,12 +133,12 @@ fn source_flag_builds_a_release_that_has_no_binary() {
         .tags
         .lock()
         .unwrap()
-        .insert("Disc0wd/ifhf".into(), "v0.2.0".into());
+        .insert("olliehaze/ifhf".into(), "v0.2.0".into());
     let (code, io) = f.yes("install ifhf --source");
     assert_eq!(code, 0, "{}", io.err);
     assert_eq!(
         f.builder.jobs.lock().unwrap().clone(),
-        vec!["Disc0wd/ifhf v0.2.0"]
+        vec!["olliehaze/ifhf v0.2.0"]
     );
     let rec = &f.state().tools["ifhf"];
     assert_eq!(
@@ -158,7 +158,7 @@ fn a_tool_with_no_releases_needs_source_to_be_asked_for() {
     assert_eq!(code, 0, "{}", io.err);
     assert_eq!(
         f.builder.jobs.lock().unwrap().clone(),
-        vec!["Disc0wd/ifhf HEAD"]
+        vec!["olliehaze/ifhf HEAD"]
     );
     assert_eq!(f.state().tools["ifhf"].version, "main");
 }
@@ -166,7 +166,7 @@ fn a_tool_with_no_releases_needs_source_to_be_asked_for() {
 #[test]
 fn source_flag_forces_a_build_even_when_a_binary_exists() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "prebuilt");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "prebuilt");
     let (code, _) = f.yes("install ifhf --source");
     assert_eq!(code, 0);
     assert_eq!(
@@ -193,12 +193,12 @@ fn missing_build_tools_are_explained() {
 #[test]
 fn tag_pins_a_specific_release() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "old");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "old");
     f.fetcher
         .tags
         .lock()
         .unwrap()
-        .insert("Disc0wd/ifhf".into(), "v0.3.0".into()); // latest differs
+        .insert("olliehaze/ifhf".into(), "v0.3.0".into()); // latest differs
     // v0.1.0's files exist; ask for it explicitly.
     let (code, io) = f.yes("install ifhf --tag v0.1.0");
     assert_eq!(code, 0, "{}", io.err);
@@ -252,7 +252,7 @@ fn unknown_tool_and_already_installed() {
 #[test]
 fn nothing_installs_if_any_requested_tool_is_unknown() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let (code, io) = f.yes("install ifhf nope");
     assert_eq!(code, 3);
     assert!(io.err.contains("'nope'"));
@@ -262,7 +262,7 @@ fn nothing_installs_if_any_requested_tool_is_unknown() {
 #[test]
 fn confirmation_rules() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "install ifhf"), 5);
     assert!(io.err.contains("--yes") && io.asked.is_empty() && !f.bin().join("ifhf").exists());
@@ -277,7 +277,7 @@ fn confirmation_rules() {
         "enter accepts the default"
     );
     let g = Fixture::new();
-    g.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    g.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let mut cfg = g;
     cfg.config = ifhx::config::Config::parse("[general]\nconfirm = false\n", "t").unwrap();
     let mut io = TestIo::non_interactive();
@@ -292,8 +292,8 @@ fn confirmation_rules() {
 #[test]
 fn network_failure_is_reported_clearly_and_changes_nothing() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
-    f.fetcher.down.lock().unwrap().push("Disc0wd/ifhf".into());
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
+    f.fetcher.down.lock().unwrap().push("olliehaze/ifhf".into());
     let (code, io) = f.yes("install ifhf");
     assert_eq!(code, 1);
     assert!(
@@ -308,7 +308,7 @@ fn network_failure_is_reported_clearly_and_changes_nothing() {
 fn warns_when_the_install_directory_is_not_on_path() {
     let mut f = Fixture::new();
     f.path_var = Some("/usr/bin:/bin".into());
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let (code, io) = f.yes("install ifhf");
     assert_eq!(code, 0);
     assert!(
@@ -317,7 +317,7 @@ fn warns_when_the_install_directory_is_not_on_path() {
         io.err
     );
     let g = Fixture::new();
-    g.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    g.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let (_, io) = g.yes("install ifhf");
     assert!(!io.err.contains("PATH"), "{}", io.err);
 }
@@ -329,7 +329,7 @@ fn install_dir_can_be_configured() {
     f.config =
         ifhx::config::Config::parse(&format!("[install]\ndir = '{}'\n", custom.display()), "t")
             .unwrap();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let (code, io) = f.yes("install ifhf");
     assert_eq!(code, 0, "{}", io.err);
     assert!(custom.join("ifhf").exists(), "directory is created");
@@ -341,8 +341,8 @@ fn install_dir_can_be_configured() {
 fn update_replaces_a_tool_with_a_newer_release() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "old");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "new");
-    f.release("Disc0wd/ifhx", "ifhx", "v0.1.0", "same-as-running"); // ifhx itself is current
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "new");
+    f.release("olliehaze/ifhx", "ifhx", "v0.1.0", "same-as-running"); // ifhx itself is current
     let mut io = TestIo::answering(&["y"]);
     assert_eq!(f.run(&mut io, "update"), 0, "{}", io.err);
     assert_eq!(
@@ -369,7 +369,7 @@ fn update_replaces_a_tool_with_a_newer_release() {
 fn update_with_nothing_newer_says_so_and_asks_nothing() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "x");
-    f.release("Disc0wd/ifhx", "ifhx", "v0.1.0", "x");
+    f.release("olliehaze/ifhx", "ifhx", "v0.1.0", "x");
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "update"), 0);
     assert!(io.out.contains("Everything is up to date."), "{}", io.out);
@@ -380,8 +380,8 @@ fn update_with_nothing_newer_says_so_and_asks_nothing() {
 fn update_updates_ifhx_itself_last_and_replaces_the_running_binary() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "old");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "new-ifhf");
-    f.release("Disc0wd/ifhx", "ifhx", "v9.0.0", "new-ifhx");
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "new-ifhf");
+    f.release("olliehaze/ifhx", "ifhx", "v9.0.0", "new-ifhx");
     let (code, io) = f.yes("update");
     assert_eq!(code, 0, "{}", io.err);
     assert_eq!(std::fs::read_to_string(&f.self_exe).unwrap(), "new-ifhx");
@@ -399,7 +399,7 @@ fn update_updates_ifhx_itself_last_and_replaces_the_running_binary() {
         .filter(|c| c.starts_with("file "))
         .collect();
     assert!(
-        order[1].contains("Disc0wd/ifhf") && order[2].contains("Disc0wd/ifhx"),
+        order[1].contains("olliehaze/ifhf") && order[2].contains("olliehaze/ifhx"),
         "{order:?}"
     );
 }
@@ -408,8 +408,8 @@ fn update_updates_ifhx_itself_last_and_replaces_the_running_binary() {
 fn update_one_named_tool_only() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "old");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "new");
-    f.release("Disc0wd/ifhx", "ifhx", "v9.0.0", "new-ifhx");
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "new");
+    f.release("olliehaze/ifhx", "ifhx", "v9.0.0", "new-ifhx");
     let (code, _) = f.yes("update ifhf");
     assert_eq!(code, 0);
     assert_eq!(
@@ -425,9 +425,9 @@ fn update_one_named_tool_only() {
 fn a_failed_update_keeps_the_working_version() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "old-working");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "new");
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "new");
     f.fetcher.files.lock().unwrap().insert(
-        "https://github.com/Disc0wd/ifhf/releases/download/v0.2.0/ifhf-x86_64-linux".into(),
+        "https://github.com/olliehaze/ifhf/releases/download/v0.2.0/ifhf-x86_64-linux".into(),
         b"corrupt".to_vec(),
     );
     let (code, io) = f.yes("update ifhf");
@@ -452,10 +452,10 @@ fn a_failed_update_keeps_the_working_version() {
 fn partial_update_failure_reports_exactly_what_happened() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "old");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "new");
-    f.release("Disc0wd/ifhx", "ifhx", "v9.0.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "new");
+    f.release("olliehaze/ifhx", "ifhx", "v9.0.0", "x");
     f.fetcher.files.lock().unwrap().insert(
-        "https://github.com/Disc0wd/ifhx/releases/download/v9.0.0/ifhx-x86_64-linux".into(),
+        "https://github.com/olliehaze/ifhx/releases/download/v9.0.0/ifhx-x86_64-linux".into(),
         b"corrupt".to_vec(),
     );
     let (code, io) = f.yes("update");
@@ -475,7 +475,7 @@ fn partial_update_failure_reports_exactly_what_happened() {
 fn a_dead_network_during_update_is_an_error_not_up_to_date() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "x");
-    f.fetcher.down.lock().unwrap().push("Disc0wd".into());
+    f.fetcher.down.lock().unwrap().push("olliehaze".into());
     let (code, io) = f.yes("update");
     assert_eq!(code, 1, "{}", io.err);
     assert!(io.err.contains("Could not check for updates"), "{}", io.err);
@@ -486,8 +486,8 @@ fn a_dead_network_during_update_is_an_error_not_up_to_date() {
 fn one_unreachable_tool_does_not_block_the_others() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "x");
-    f.release("Disc0wd/ifhx", "ifhx", "v9.0.0", "new-ifhx");
-    f.fetcher.down.lock().unwrap().push("Disc0wd/ifhf".into());
+    f.release("olliehaze/ifhx", "ifhx", "v9.0.0", "new-ifhx");
+    f.fetcher.down.lock().unwrap().push("olliehaze/ifhf".into());
     let (code, io) = f.yes("update");
     assert_eq!(code, 0, "{}", io.err);
     assert!(io.err.contains("Could not check ifhf"), "{}", io.err);
@@ -498,7 +498,7 @@ fn one_unreachable_tool_does_not_block_the_others() {
 fn updates_command_lists_status_without_changing_anything() {
     let f = Fixture::new();
     ifhf_installed(&f, "v0.1.0", "x");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "new");
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "new");
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "updates"), 0, "{}", io.err);
     assert!(
@@ -519,7 +519,7 @@ fn a_source_build_is_replaced_by_the_first_real_release() {
     let f = Fixture::new();
     f.yes("install ifhf --source"); // no releases: built from main
     assert_eq!(f.state().tools["ifhf"].version, "main");
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "prebuilt");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "prebuilt");
     let (code, io) = f.yes("update ifhf");
     assert_eq!(code, 0, "{}", io.err);
     assert_eq!(
@@ -624,13 +624,13 @@ fn available_lists_the_registry_with_status() {
 #[test]
 fn info_shows_details_and_latest_release() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.4.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.4.0", "x");
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "info ifhf"), 0, "{}", io.err);
     for want in [
         "ifhf",
         "Source:",
-        "https://github.com/Disc0wd/ifhf",
+        "https://github.com/olliehaze/ifhf",
         "Installed:",
         "no",
         "Latest:",
@@ -640,7 +640,7 @@ fn info_shows_details_and_latest_release() {
     }
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "info nope"), 3);
-    f.fetcher.down.lock().unwrap().push("Disc0wd/ifhf".into());
+    f.fetcher.down.lock().unwrap().push("olliehaze/ifhf".into());
     let mut io = TestIo::non_interactive();
     assert_eq!(f.run(&mut io, "info ifhf"), 0);
     assert!(io.out.contains("Latest:    unknown"), "{}", io.out);
@@ -651,7 +651,7 @@ fn info_shows_details_and_latest_release() {
 #[test]
 fn a_fresh_cache_means_no_registry_fetch() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     f.yes("available");
     assert_eq!(f.fetcher.fetches(REG_URL), 1);
     f.yes("available");
@@ -678,7 +678,7 @@ fn sync_forces_a_refresh_and_reports_the_tool_count() {
     assert_eq!(f.fetcher.fetches(REG_URL), 2);
     // A new tool published in the registry appears without a new ifhx.
     let extended =
-        format!("{BUILTIN}\n[tools.ifhz]\nrepo='Disc0wd/ifhz'\ndescription='A future tool'\n");
+        format!("{BUILTIN}\n[tools.ifhz]\nrepo='olliehaze/ifhz'\ndescription='A future tool'\n");
     f.fetcher
         .texts
         .lock()
@@ -778,7 +778,7 @@ fn a_damaged_state_file_is_reported_not_silently_reset() {
 #[test]
 fn terminal_output_is_styled_and_pipes_stay_plain() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let mut io = TestIo::term(&["y"]);
     assert_eq!(f.run(&mut io, "install ifhf"), 0, "{}", io.err);
     assert!(io.out.contains("\x1b["), "{:?}", io.out);
@@ -807,7 +807,7 @@ fn errors_and_cancellation_on_a_terminal() {
         "{}",
         io.err
     );
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let mut io = TestIo::term(&["n"]);
     assert_eq!(f.run(&mut io, "install ifhf"), 6);
     assert_eq!(strip(&io.err), "Cancelled.\n");
@@ -816,7 +816,7 @@ fn errors_and_cancellation_on_a_terminal() {
 #[test]
 fn ascii_locale_gets_ascii_symbols() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     let mut io = TestIo::term(&["y"]);
     io.utf8 = false;
     f.run(&mut io, "install ifhf");
@@ -853,7 +853,7 @@ fn usage_help_and_version() {
 #[test]
 fn an_existing_file_that_ifhx_did_not_install_is_left_alone() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "prebuilt");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "prebuilt");
     std::fs::create_dir_all(f.bin()).unwrap();
     std::fs::write(f.bin().join("ifhf"), "the user's own program").unwrap();
     let (code, io) = f.yes("install ifhf");
@@ -869,10 +869,10 @@ fn an_existing_file_that_ifhx_did_not_install_is_left_alone() {
 #[test]
 fn an_installed_file_changed_by_the_user_is_not_overwritten_by_update() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "prebuilt");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "prebuilt");
     assert_eq!(f.yes("install ifhf").0, 0);
     std::fs::write(f.bin().join("ifhf"), "patched by hand").unwrap();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.2.0", "newer");
+    f.release("olliehaze/ifhf", "ifhf", "v0.2.0", "newer");
     let (code, io) = f.yes("update ifhf");
     assert_ne!(code, 0);
     assert!(
@@ -891,7 +891,7 @@ fn an_installed_file_changed_by_the_user_is_not_overwritten_by_update() {
 #[test]
 fn the_signature_is_checked_against_the_asset_and_tag() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     assert_eq!(f.yes("install ifhf").0, 0);
     assert_eq!(
         f.verifier.calls.lock().unwrap().clone(),
@@ -902,7 +902,7 @@ fn the_signature_is_checked_against_the_asset_and_tag() {
 #[test]
 fn an_unsigned_release_is_refused_before_anything_is_downloaded() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     f.fetcher
         .texts
         .lock()
@@ -918,10 +918,10 @@ fn an_unsigned_release_is_refused_before_anything_is_downloaded() {
 #[test]
 fn a_signature_for_something_else_is_refused_and_leaves_no_file() {
     let f = Fixture::new();
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     // A genuine signature, but for another tag: the "older release replayed" attack.
     f.fetcher.texts.lock().unwrap().insert(
-        "https://github.com/Disc0wd/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.minisig".into(),
+        "https://github.com/olliehaze/ifhf/releases/download/v0.1.0/ifhf-x86_64-linux.minisig".into(),
         "sig:ifhf-x86_64-linux v0.0.9".into(),
     );
     let (code, io) = f.yes("install ifhf");
@@ -941,9 +941,9 @@ fn a_registry_cannot_rename_the_binary_it_installs() {
     let f = Fixture::new();
     f.fetcher.texts.lock().unwrap().insert(
         REG_URL.into(),
-        "[tools.ifhf]\nrepo='Disc0wd/ifhf'\ndescription='d'\nbin='sudo'\n".into(),
+        "[tools.ifhf]\nrepo='olliehaze/ifhf'\ndescription='d'\nbin='sudo'\n".into(),
     );
-    f.release("Disc0wd/ifhf", "ifhf", "v0.1.0", "x");
+    f.release("olliehaze/ifhf", "ifhf", "v0.1.0", "x");
     assert_eq!(f.yes("install ifhf").0, 0);
     assert!(f.bin().join("ifhf").exists() && !f.bin().join("sudo").exists());
 }
